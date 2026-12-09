@@ -24,5 +24,17 @@ pnpm-debug.log*
 !.vscode/settings.json
 .idea/
 
+# Clés, certificats et configuration npm locale
+*.pem
+*.key
+.npmrc
+
+# Logs supplémentaires et tests
+logs/
+coverage/
+
+# Fichiers locaux
+*.local
+
 # TypeScript
 *.tsbuildinfo

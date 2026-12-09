@@ -74,4 +74,4 @@ Le nom de domaine personnalisé est facultatif : commence par l'URL gratuite fou
 
 ## Remplacer les visuels des projets
 
-Dépose tes images dans `public/projects/` avec les noms indiqués dans `public/projects/README.txt`. Les images sont affichées sur la liste des projets et leurs pages de détail. Format conseillé : paysage 16:9. Si les images ne sont pas présentes, les illustrations CSS restent visibles.
+Dépose tes images dans `public/projects/` avec les noms indiqués dans `docs/public-notes/projects/README.txt`. Les images sont affichées sur la liste des projets et leurs pages de détail. Format conseillé : paysage 16:9. Si les images ne sont pas présentes, les illustrations CSS restent visibles.

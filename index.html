@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- CSP : deux empreintes pour le script de redirection (fins de ligne LF sur GitHub, CRLF sous Windows). frame-ancestors n'est pas supporté en meta. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vyac/c2HeAXBmd1kFcjvcBSrunKTMW94Qo458LjK8dA=' 'sha256-3XDJYP2blca9C+8BzI1tngrWXT2/7yexKD5qS3jwz/c='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#10121b" />
     <meta name="description" content="Portfolio de Thierry Lam, développeur web et développeur de jeux vidéo. Découvrez ses projets, compétences et créations interactives." />
     <meta property="og:type" content="website" />

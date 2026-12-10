@@ -42,3 +42,6 @@ coverage/
 # Config locale de l'équipe IA
 .claude/
 CLAUDE.md
+
+# Rapports internes (failles et correctifs)
+docs/qa/

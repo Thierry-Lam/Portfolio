@@ -33,9 +33,6 @@ jobs:
       - name: Build project
         run: npm run build
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5 # à épingler par SHA
-
       - name: Upload build files
         uses: actions/upload-pages-artifact@v3 # à épingler par SHA
         with:

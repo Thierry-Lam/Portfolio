@@ -38,3 +38,7 @@ coverage/
 
 # TypeScript
 *.tsbuildinfo
+
+# Config locale de l'équipe IA
+.claude/
+CLAUDE.md

@@ -12,5 +12,6 @@ const sansCspEnDev = (): Plugin => ({
 
 export default defineConfig({
   base: '/Portfolio/',
+  build: { assetsInlineLimit: 0 }, // woff2 restent des fichiers (CSP font-src 'self', pas de data:)
   plugins: [react(), sansCspEnDev()],
 });

@@ -173,19 +173,11 @@ export function Confidentialite() {
         </p>
       </LegalSection>
 
-      <LegalSection title="Polices de caractères externes">
+      <LegalSection title="Polices de caractères">
         <p>
-          Le site charge les polices Audiowide et Press Start 2P depuis Google Fonts.
-          Le chargement de ces ressources provoque une requête vers les serveurs de
-          Google, qui peuvent recevoir des informations techniques comme l’adresse IP
-          et des données liées à la requête.
-        </p>
-        <p>
-          Consultez la{" "}
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
-            politique de confidentialité de Google
-          </a>{" "}
-          pour les informations relatives aux services Google.
+          Les polices Audiowide et Press Start 2P sont hébergées sur le site lui-même :
+          leur affichage n’entraîne aucune requête vers un service externe. Elles sont
+          distribuées sous licence SIL OFL 1.1 (texte dans /licenses/fonts-OFL.txt).
         </p>
       </LegalSection>
 
@@ -228,12 +220,12 @@ export function Cookies() {
         </p>
       </LegalSection>
 
-      <LegalSection title="Polices externes">
+      <LegalSection title="Polices">
         <p>
-          Le site charge des polices via Google Fonts. Une requête externe ne signifie
-          pas, à elle seule, qu’un cookie est déposé. Le comportement exact doit être
-          contrôlé dans le navigateur, notamment les cookies, le stockage local et les
-          requêtes réseau associés au chargement de la page.
+          Les polices du site sont hébergées localement : leur chargement ne provoque
+          aucune requête externe. Le comportement exact peut être contrôlé dans le
+          navigateur, notamment les cookies, le stockage local et les requêtes réseau
+          associés au chargement de la page.
         </p>
       </LegalSection>
 

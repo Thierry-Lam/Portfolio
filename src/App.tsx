@@ -93,8 +93,8 @@ const projects: Project[] = [
       "La version macOS n’a pas été testée sur Mac et n’est pas signée par Apple. Pour l’ouvrir : Réglages Système > Confidentialité et sécurité > « Ouvrir quand même ». Si le Mac la dit « endommagée », place l’app dans Applications puis tape dans le Terminal : xattr -dr com.apple.quarantine \"/Applications/Alien Puzzle.app\" puis chmod +x \"/Applications/Alien Puzzle.app/Contents/MacOS/\"* (uniquement pour cette app téléchargée sur ce site). Sinon, le jeu reste jouable sur Windows ou dans le navigateur.",
     windowsNotice:
       "Windows peut afficher « Windows a protégé votre ordinateur » : clique sur « Informations complémentaires » puis « Exécuter quand même ».",
-    windowsSha256: "0cb9f06e44295fd38ba6567cb6af65c6dbb879fe25c3d529e26e85bc76048cfc",
-    macosSha256: "a1854f9489e9552e9c3b321535e68d30448b619508feb62a91a3178408f7c72d",
+    windowsSha256: "e005ad7bcc8d4a862a69e2381dfdb620d7f0e5fb13dcc720e2849e3f2c93585d",
+    macosSha256: "dfcd2976c09afc50bee8bf7b8f33cfcd8df93e00233c0a00624b66934e8228ec",
   },
   {
     number: "03",

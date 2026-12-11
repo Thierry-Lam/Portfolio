@@ -40,6 +40,7 @@ type Project = {
   windowsUrl?: string;
   macosUrl?: string;
   buildStatus?: string;
+  macosNotice?: string;
 };
 
 const projects: Project[] = [
@@ -84,8 +85,9 @@ const projects: Project[] = [
     browserBuildPath: "/Portfolio/games/alien-puzzle/web/index.html",
     windowsUrl: "/Portfolio/games/alien-puzzle/downloads/alien-puzzle-windows.zip",
     macosUrl: "/Portfolio/games/alien-puzzle/downloads/alien-puzzle-macos.zip",
-    buildStatus:
-      "Versions navigateur, Windows et macOS disponibles. La version macOS n’a pas été testée sur Mac. Elle n’est pas signée par Apple : pour l’ouvrir, fais un clic droit sur « Alien Puzzle.app » puis « Ouvrir ». Si le Mac la dit « endommagée », ouvre le Terminal et tape xattr -cr \"/Applications/Alien Puzzle.app\" puis chmod +x \"/Applications/Alien Puzzle.app/Contents/MacOS/\"* et recommence. Si cela ne marche pas, le jeu reste jouable sur Windows ou dans le navigateur.",
+    buildStatus: "Versions navigateur, Windows et macOS disponibles.",
+    macosNotice:
+      "La version macOS n’a pas été testée sur Mac. Elle n’est pas signée par Apple : pour l’ouvrir, fais un clic droit sur « Alien Puzzle.app » puis « Ouvrir ». Si le Mac la dit « endommagée », ouvre le Terminal et tape xattr -cr \"/Applications/Alien Puzzle.app\" puis chmod +x \"/Applications/Alien Puzzle.app/Contents/MacOS/\"* et recommence. Si cela ne marche pas, le jeu reste jouable sur Windows ou dans le navigateur.",
   },
   {
     number: "03",
@@ -329,6 +331,81 @@ function ProjectVisual({ project }: { project: Project }) {
         {project.category.toUpperCase()} <ArrowUpRight size={13} />
       </span>
     </div>
+  );
+}
+
+type DetectedOs = "windows" | "macos" | "autre";
+
+// Détection simple côté navigateur. Cas incertain (tablette, mobile, inconnu) : "autre", on montre les deux boutons.
+function detectOs(): DetectedOs {
+  if (typeof navigator === "undefined") return "autre";
+  const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
+  const ua = navigator.userAgent || "";
+  const platform = nav.userAgentData?.platform || ua;
+  if (platform.includes("Win") && !platform.includes("Phone") && !ua.includes("Phone")) return "windows";
+  if (
+    (platform.includes("Mac") || ua.includes("Mac")) &&
+    !/iPhone|iPad/.test(ua) &&
+    (navigator.maxTouchPoints ?? 0) <= 1
+  ) {
+    return "macos";
+  }
+  return "autre";
+}
+
+function GameDownloads({ project }: { project: Project }) {
+  const [os] = useState<DetectedOs>(detectOs);
+  const [showOthers, setShowOthers] = useState(false);
+  const showWindows = os !== "macos" || showOthers;
+  const showMacos = os !== "windows" || showOthers;
+
+  return (
+    <>
+      <div className="game-action-list" aria-label="Jouer et télécharger le jeu">
+        <a className="button button-primary browser-play-button" href={`/Portfolio/jouer/${project.slug}`}>
+          <Gamepad2 size={17} /> Jouer dans le navigateur <ArrowUpRight size={13} />
+        </a>
+        {showWindows &&
+          (project.windowsUrl ? (
+            <a className="button button-outline" href={project.windowsUrl} download>
+              Télécharger pour Windows <ArrowDownRight size={16} />
+            </a>
+          ) : (
+            <span className="game-action-disabled" aria-disabled="true">Windows : téléchargement en préparation</span>
+          ))}
+        {showMacos &&
+          (project.macosUrl ? (
+            <a className="button button-outline" href={project.macosUrl} download>
+              Télécharger pour macOS <ArrowDownRight size={16} />
+            </a>
+          ) : (
+            <span className="game-action-disabled" aria-disabled="true">macOS : téléchargement en préparation</span>
+          ))}
+        {os !== "autre" && (
+          <button
+            type="button"
+            className="text-link other-platforms-toggle"
+            aria-expanded={showOthers}
+            onClick={() => setShowOthers((value) => !value)}
+          >
+            Autres plateformes
+          </button>
+        )}
+      </div>
+
+      {project.buildStatus && (
+        <p className="game-build-status">
+          <span className="status-dot" />
+          {project.buildStatus}
+        </p>
+      )}
+      {showMacos && project.macosNotice && (
+        <p className="game-build-status">
+          <span className="status-dot" />
+          {project.macosNotice}
+        </p>
+      )}
+    </>
   );
 }
 
@@ -724,34 +801,7 @@ function App() {
               ))}
             </div>
 
-            {currentProject.category === "Jeu vidéo" && (
-              <div className="game-action-list" aria-label="Jouer et télécharger le jeu">
-                <a className="button button-primary browser-play-button" href={`/Portfolio/jouer/${currentProject.slug}`}>
-                  <Gamepad2 size={17} /> Jouer dans le navigateur <ArrowUpRight size={13} />
-                </a>
-                {currentProject.windowsUrl ? (
-                  <a className="button button-outline" href={currentProject.windowsUrl} download>
-                    Télécharger pour Windows <ArrowDownRight size={16} />
-                  </a>
-                ) : (
-                  <span className="game-action-disabled" aria-disabled="true">Windows : téléchargement en préparation</span>
-                )}
-                {currentProject.macosUrl ? (
-                  <a className="button button-outline" href={currentProject.macosUrl} download>
-                    Télécharger pour macOS <ArrowDownRight size={16} />
-                  </a>
-                ) : (
-                  <span className="game-action-disabled" aria-disabled="true">macOS : téléchargement en préparation</span>
-                )}
-              </div>
-            )}
-
-            {currentProject.category === "Jeu vidéo" && currentProject.buildStatus && (
-              <p className="game-build-status">
-                <span className="status-dot" />
-                {currentProject.buildStatus}
-              </p>
-            )}
+            {currentProject.category === "Jeu vidéo" && <GameDownloads project={currentProject} />}
           </div>
 
           <ProjectVisual project={currentProject} />

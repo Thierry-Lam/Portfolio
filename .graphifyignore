@@ -1,0 +1,29 @@
+# .graphifyignore - Portfolio (Vite + React + TypeScript)
+# Seul le code de src/ doit entrer dans le graphe.
+node_modules/
+dist/
+dist-ssr/
+.git/
+.github/
+.claude/
+/graphify-out/
+/public/
+/docs/
+*.tsbuildinfo
+*.log
+*.local
+.env
+.env.*
+package-lock.json
+*.zip
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.svg
+*.mp3
+*.wav
+*.ogg
+*.woff
+*.woff2

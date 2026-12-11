@@ -45,3 +45,6 @@ CLAUDE.md
 
 # Rapports internes (failles et correctifs)
 docs/qa/
+
+# Sortie de graphify
+/graphify-out/

@@ -81,7 +81,11 @@ const projects: Project[] = [
       "Utilisation de Unity et C#.",
       "Intégration d’assets 3D dans le projet.",
     ],
-    buildStatus: "Les versions navigateur et les téléchargements sont en préparation.",
+    browserBuildPath: "/Portfolio/games/alien-puzzle/web/index.html",
+    windowsUrl: "/Portfolio/games/alien-puzzle/downloads/alien-puzzle-windows.zip",
+    macosUrl: "/Portfolio/games/alien-puzzle/downloads/alien-puzzle-macos.zip",
+    buildStatus:
+      "Versions navigateur, Windows et macOS disponibles. La version macOS n’a pas été testée sur Mac. Elle n’est pas signée par Apple : pour l’ouvrir, fais un clic droit sur « Alien Puzzle.app » puis « Ouvrir ». Si le Mac la dit « endommagée », ouvre le Terminal et tape xattr -cr \"/Applications/Alien Puzzle.app\" puis chmod +x \"/Applications/Alien Puzzle.app/Contents/MacOS/\"* et recommence. Si cela ne marche pas, le jeu reste jouable sur Windows ou dans le navigateur.",
   },
   {
     number: "03",

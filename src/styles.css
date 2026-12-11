@@ -1200,6 +1200,8 @@ h1, h2, h3,
   background: var(--orange);
   box-shadow: 0 0 10px #8da3b044;
 }
+.game-sha { margin: 10px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.game-sha code { display: block; font-family: ui-monospace, Consolas, monospace; word-break: break-all; user-select: all; }
 .visual-sorcerers-ring::before {
   background:
     radial-gradient(ellipse at 50% 45%, #8e6ab988 0%, transparent 43%),

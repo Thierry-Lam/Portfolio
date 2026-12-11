@@ -41,6 +41,9 @@ type Project = {
   macosUrl?: string;
   buildStatus?: string;
   macosNotice?: string;
+  windowsNotice?: string;
+  windowsSha256?: string;
+  macosSha256?: string;
 };
 
 const projects: Project[] = [
@@ -87,7 +90,11 @@ const projects: Project[] = [
     macosUrl: "/Portfolio/games/alien-puzzle/downloads/alien-puzzle-macos.zip",
     buildStatus: "Versions navigateur, Windows et macOS disponibles.",
     macosNotice:
-      "La version macOS n’a pas été testée sur Mac. Elle n’est pas signée par Apple : pour l’ouvrir, fais un clic droit sur « Alien Puzzle.app » puis « Ouvrir ». Si le Mac la dit « endommagée », ouvre le Terminal et tape xattr -cr \"/Applications/Alien Puzzle.app\" puis chmod +x \"/Applications/Alien Puzzle.app/Contents/MacOS/\"* et recommence. Si cela ne marche pas, le jeu reste jouable sur Windows ou dans le navigateur.",
+      "La version macOS n’a pas été testée sur Mac et n’est pas signée par Apple. Pour l’ouvrir : Réglages Système > Confidentialité et sécurité > « Ouvrir quand même ». Si le Mac la dit « endommagée », place l’app dans Applications puis tape dans le Terminal : xattr -dr com.apple.quarantine \"/Applications/Alien Puzzle.app\" (uniquement pour cette app téléchargée sur ce site). Sinon, le jeu reste jouable sur Windows ou dans le navigateur.",
+    windowsNotice:
+      "Windows peut afficher « Windows a protégé votre ordinateur » : clique sur « Informations complémentaires » puis « Exécuter quand même ».",
+    windowsSha256: "0cb9f06e44295fd38ba6567cb6af65c6dbb879fe25c3d529e26e85bc76048cfc",
+    macosSha256: "14582501ade77e7ea9adb5aefb9f1d99098264126f989bee142bd81e9c99428b",
   },
   {
     number: "03",
@@ -388,10 +395,26 @@ function GameDownloads({ project }: { project: Project }) {
           {project.buildStatus}
         </p>
       )}
+      {showWindows && project.windowsNotice && (
+        <p className="game-build-status">
+          <span className="status-dot" />
+          {project.windowsNotice}
+        </p>
+      )}
       {showMacos && project.macosNotice && (
         <p className="game-build-status">
           <span className="status-dot" />
           {project.macosNotice}
+        </p>
+      )}
+      {showWindows && project.windowsSha256 && (
+        <p className="game-sha">
+          SHA-256 Windows (vérifier l’intégrité du fichier téléchargé) : <code>{project.windowsSha256}</code>
+        </p>
+      )}
+      {showMacos && project.macosSha256 && (
+        <p className="game-sha">
+          SHA-256 macOS (vérifier l’intégrité du fichier téléchargé) : <code>{project.macosSha256}</code>
         </p>
       )}
     </>

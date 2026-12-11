@@ -731,7 +731,7 @@ function App() {
 
             <a
               className="button button-outline"
-              href="https://github.com/KiryuZero1992"
+              href="https://github.com/Thierry-Lam"
               target="_blank"
               rel="noopener noreferrer"
             >

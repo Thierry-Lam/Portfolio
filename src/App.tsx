@@ -94,7 +94,7 @@ const projects: Project[] = [
     windowsNotice:
       "Windows peut afficher « Windows a protégé votre ordinateur » : clique sur « Informations complémentaires » puis « Exécuter quand même ».",
     windowsSha256: "0cb9f06e44295fd38ba6567cb6af65c6dbb879fe25c3d529e26e85bc76048cfc",
-    macosSha256: "14582501ade77e7ea9adb5aefb9f1d99098264126f989bee142bd81e9c99428b",
+    macosSha256: "a1854f9489e9552e9c3b321535e68d30448b619508feb62a91a3178408f7c72d",
   },
   {
     number: "03",

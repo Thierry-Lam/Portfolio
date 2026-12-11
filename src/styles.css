@@ -1496,3 +1496,20 @@ body {
   aspect-ratio: 16 / 9;
   justify-self: center;
 }
+
+/* Page de jeu (PC) : barre de commandes réduite pour agrandir le jeu. Limité aux pages qui contiennent .game-player-page
+   (le reste du site garde sa barre) ; la zone du jeu récupère la hauteur libérée (shell en flex, zone de contenu en flex: 1).
+   Police, contraste et nombre de boutons inchangés ; boutons >= 44 px de haut. Joystick décoratif réduit par transform,
+   ses marges négatives ramènent sa boîte de mise en page à la taille visible. */
+@media (min-width: 901px) {
+  .site-shell:has(.game-player-page) > .arcade-controls {
+    min-height: 0;
+    padding-block: 6px;
+  }
+  .site-shell:has(.game-player-page) > .arcade-controls .arcade-joystick {
+    margin: -45px;
+    transform: scale(.4);
+  }
+  .site-shell:has(.game-player-page) > .arcade-controls .arcade-control-buttons { padding-block: 0; }
+  .site-shell:has(.game-player-page) > .arcade-controls .arcade-button { height: 46px; }
+}

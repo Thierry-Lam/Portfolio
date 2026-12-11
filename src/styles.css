@@ -1481,5 +1481,3 @@ body {
   background-size: 22px 22px, 22px 22px, auto, auto !important;
 }
 
-.other-platforms-toggle { background: none; border: 0; padding: 4px 2px; color: inherit; font-family: inherit; cursor: pointer; text-decoration: underline; }
-.other-platforms-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }

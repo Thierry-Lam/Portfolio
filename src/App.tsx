@@ -354,10 +354,9 @@ function detectOs(): DetectedOs {
 }
 
 function GameDownloads({ project }: { project: Project }) {
-  const [os] = useState<DetectedOs>(detectOs);
-  const [showOthers, setShowOthers] = useState(false);
-  const showWindows = os !== "macos" || showOthers;
-  const showMacos = os !== "windows" || showOthers;
+  const os = detectOs();
+  const showWindows = os !== "macos";
+  const showMacos = os !== "windows";
 
   return (
     <>
@@ -381,16 +380,6 @@ function GameDownloads({ project }: { project: Project }) {
           ) : (
             <span className="game-action-disabled" aria-disabled="true">macOS : téléchargement en préparation</span>
           ))}
-        {os !== "autre" && (
-          <button
-            type="button"
-            className="text-link other-platforms-toggle"
-            aria-expanded={showOthers}
-            onClick={() => setShowOthers((value) => !value)}
-          >
-            Autres plateformes
-          </button>
-        )}
       </div>
 
       {project.buildStatus && (

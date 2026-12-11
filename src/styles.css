@@ -1488,3 +1488,11 @@ body {
   background-size: 22px 22px, 22px 22px, auto, auto !important;
 }
 
+
+/* Page de détail projet — visuel proportionné : 16/10 → 16/9 des images, borné par la hauteur d'écran et 560 px */
+.detail-hero .project-visual {
+  width: min(100%, 64vh, 560px);
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  justify-self: center;
+}
